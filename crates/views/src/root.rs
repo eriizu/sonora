@@ -246,6 +246,9 @@ pub struct Root {
     framed: Option<(ui::Rounding, gpui::Point<gpui::Pixels>, f32)>,
     #[cfg(any(target_os = "linux", target_os = "freebsd"))]
     decorations: gpui::WindowDecorations,
+    /// The shadow around a window that draws its own frame.
+    #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+    shadow: crate::chrome::WindowShadow,
 }
 
 impl Root {
@@ -503,7 +506,11 @@ impl Root {
             framed: None,
             #[cfg(any(target_os = "linux", target_os = "freebsd"))]
             decorations: Sonora::global(cx).settings.read(cx).window_decorations(),
+            #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+            shadow: Default::default(),
         };
+        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+        cx.on_release(|this, _| this.shadow.release()).detach();
         root.show(start, cx);
         root
     }
@@ -1530,6 +1537,8 @@ impl Render for Root {
         let radius = crate::chrome::window_radius(Sonora::global(cx).settings.read(cx), cx, window);
         #[cfg(any(target_os = "linux", target_os = "freebsd"))]
         window.set_client_corner_radii(gpui::Corners::all(radius.unwrap_or_default()));
+        #[cfg(any(target_os = "linux", target_os = "freebsd"))]
+        self.shadow.update(radius, window);
         #[cfg(not(any(target_os = "linux", target_os = "freebsd")))]
         let radius: Option<gpui::Pixels> = None;
 

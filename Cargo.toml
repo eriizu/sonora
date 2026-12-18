@@ -84,6 +84,10 @@ gpui_platform = { git = "https://github.com/sonorahq/gpui", rev = "db57a0a9606b4
 http = "1.5"
 winresource = "0.1"
 x11rb = { version = "0.14", features = ["allow-unsafe-code"] }
+rustix = { version = "1", features = ["fs"] }
+wayland-backend = { version = "0.3", features = ["client_system"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client"] }
 windows = { version = "0.62", features = [
     "Win32_Foundation",
     "Win32_Graphics_Gdi",

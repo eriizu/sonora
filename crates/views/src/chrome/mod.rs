@@ -9,6 +9,8 @@ pub(crate) mod panels;
 mod player_bar;
 mod session;
 mod sessions_button;
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
+mod shadow;
 mod sheet;
 mod sidebar_left;
 mod sidebar_right;
@@ -30,6 +32,8 @@ pub(crate) use output_picker::OutputPicker;
 pub(crate) use player_bar::{BarParts, COVER_GAP, Held, PlayerBar, Volume};
 pub(crate) use session::{SessionCode, SessionJoin};
 pub(crate) use sessions_button::SessionsButton;
+#[cfg(any(target_os = "linux", target_os = "freebsd"))]
+pub(crate) use shadow::WindowShadow;
 pub(crate) use sheet::{SHEET_EDGE, inner_corners, sheet_frame};
 pub(crate) use sidebar_left::SidebarLeft;
 pub(crate) use sidebar_right::SidebarRight;

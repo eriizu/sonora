@@ -8818,6 +8818,7 @@ checksum = "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a"
 name = "views"
 version = "0.54.0"
 dependencies = [
+ "anyhow",
  "dirs 7.0.0",
  "gpui",
  "gpui_platform",
@@ -8829,13 +8830,18 @@ dependencies = [
  "lyrics",
  "music",
  "open",
+ "raw-window-handle",
  "router",
+ "rustix",
  "scrobble",
  "soloist",
  "state",
  "ui",
  "unicode-bidi",
  "unicode-segmentation",
+ "wayland-backend",
+ "wayland-client",
+ "wayland-protocols",
 ]
 
 [[package]]
